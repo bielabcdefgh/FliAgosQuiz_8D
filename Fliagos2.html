@@ -1,0 +1,2203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poemas Fli Agos - Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Lora:ital,wght@0,500;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            --primary: #6366f1;
+            --primary-hover: #4f46e5;
+            --accent-gold: #fbbf24;
+            --text-dark: #0f172a;
+            --text-light: #f8fafc;
+            --card-bg: #ffffff;
+            --border-thick: 4px solid #000000;
+            --border-thin: 2px solid #000000;
+            
+            /* Cores Neubrutalistas dos Botões de Resposta */
+            --color-btn1: #ff5964;
+            --color-btn2: #35a7ff;
+            --color-btn3: #ffc857;
+            --color-btn4: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding: 10px;
+            overflow: hidden;
+        }
+
+        /* ================= CONTAINER PRINCIPAL (ESTILO NEUBRUTALISTA PREMIUM) ================= */
+        #game-container {
+            width: 98vw;
+            max-width: 98vw;
+            height: 96vh;
+            max-height: 96vh;
+            background: var(--card-bg);
+            border: var(--border-thick);
+            border-radius: 32px;
+            box-shadow: 12px 12px 0px #000000;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Estrutura rígida de telas para evitar qualquer tipo de sobreposição */
+        .screen {
+            display: none !important;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 24px; /* Reduzido levemente para otimizar espaço vertical */
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .screen.active {
+            display: flex !important;
+        }
+
+        /* ================= TELA 1: HOME (ESTILO POLIDO COM ANIMAÇÃO) ================= */
+        #screen-home {
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            background: #fafafa;
+        }
+
+        .home-logo-area {
+            margin-top: 30px;
+            animation: bounceIn 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .home-logo-area h2 {
+            font-size: 2.6rem;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 10px;
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+
+        .home-logo-area h1 {
+            font-size: 9rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            line-height: 1.0;
+        }
+
+        .home-button-group {
+            display: flex;
+            gap: 40px;
+            margin-top: 0;
+        }
+
+        /* Botões Neubrutalistas 3D Estilo Gartic/Kahoot */
+        .btn-action {
+            color: var(--text-light);
+            border: var(--border-thick);
+            padding: 28px 80px;
+            font-size: 2.6rem;
+            font-weight: 900;
+            border-radius: 24px;
+            cursor: pointer;
+            box-shadow: 8px 8px 0px #000000;
+            transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+            text-transform: uppercase;
+        }
+
+        .btn-start {
+            background-color: var(--primary);
+        }
+
+        .btn-start:hover {
+            background-color: var(--primary-hover);
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px #000000;
+        }
+
+        .btn-start:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px #000000;
+        }
+
+        .btn-study {
+            background-color: var(--accent-gold);
+            color: var(--text-dark);
+        }
+
+        .btn-study:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 9px 9px 0px #000000;
+        }
+
+        .btn-study:active {
+            transform: translate(6px, 6px);
+            box-shadow: 0px 0px 0px #000000;
+        }
+
+        .home-footer {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #64748b;
+            border-top: var(--border-thick);
+            padding-top: 22px;
+            margin-bottom: 14px;
+        }
+
+        /* ================= TELA 2: CONFIGURAÇÕES ================= */
+        #screen-config {
+            justify-content: center;
+            align-items: center;
+            background: #f8fafc;
+        }
+
+        .config-wrapper {
+            background: #ffffff;
+            border: var(--border-thick);
+            border-radius: 28px;
+            padding: 40px 60px;
+            width: 100%;
+            max-width: 980px;
+            box-shadow: 10px 10px 0px #000000;
+            animation: slideUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .config-wrapper h2 {
+            font-size: 3rem;
+            font-weight: 950;
+            text-align: center;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            border-bottom: var(--border-thick);
+            padding-bottom: 16px;
+        }
+
+        .config-form-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .config-field {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .config-field label {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--text-dark);
+        }
+
+        .config-control-group {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .config-control-group select, .config-control-group input {
+            padding: 14px 20px;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border: var(--border-thin);
+            border-radius: 12px;
+            outline: none;
+            background: #ffffff;
+            color: var(--primary);
+            text-align: center;
+            box-shadow: 3px 3px 0px #000000;
+            transition: all 0.1s;
+        }
+
+        .config-control-group select:focus, .config-control-group input:focus {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .range-helper-text {
+            font-size: 1.1rem;
+            color: #64748b;
+            font-weight: 700;
+            width: 160px;
+            text-align: left;
+        }
+
+        /* ================= MODAL MANUAL DE ESTUDOS ================= */
+        .modal-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            z-index: 100;
+            justify-content: center;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .study-modal-card {
+            background: #ffffff;
+            border: var(--border-thick);
+            border-radius: 28px;
+            width: 100%;
+            max-width: 1100px;
+            max-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 12px 12px 0px #000000;
+            overflow: hidden;
+            animation: popScale 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+        }
+
+        .study-modal-header {
+            background: var(--primary);
+            color: white;
+            padding: 26px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: var(--border-thick);
+        }
+
+        .study-modal-header h3 {
+            font-size: 2.4rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            text-shadow: 3px 3px 0px #000;
+        }
+
+        .btn-close-modal {
+            background: #ff5964;
+            color: white;
+            border: var(--border-thin);
+            border-radius: 12px;
+            width: 58px;
+            height: 58px;
+            font-weight: 900;
+            cursor: pointer;
+            font-size: 1.7rem;
+            box-shadow: 3px 3px 0px #000000;
+            transition: all 0.1s;
+        }
+
+        .btn-close-modal:hover {
+            transform: translate(-1px, -1px);
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .btn-close-modal:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0px 0px 0px #000000;
+        }
+
+        .study-modal-body {
+            padding: 32px;
+            overflow-y: auto;
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            background: #fdfdfd;
+        }
+
+        .concept-item {
+            border: var(--border-thin);
+            border-radius: 16px;
+            padding: 22px;
+            background: #ffffff;
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .concept-item h4 {
+            color: var(--primary);
+            font-size: 1.7rem;
+            font-weight: 900;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        .concept-item p {
+            font-size: 1.25rem;
+            line-height: 1.45;
+            color: #334155;
+            font-weight: 600;
+        }
+
+        .concept-item em {
+            display: block;
+            margin-top: 8px;
+            font-size: 1.15rem;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        /* ================= TELA DE CONTAGEM REGRESSIVA (ESTILO GARTIC POP) ================= */
+        #screen-countdown {
+            justify-content: center;
+            align-items: center;
+            background: #0f172a;
+        }
+
+        .countdown-frame {
+            width: 380px;
+            height: 380px;
+            border: var(--border-thick);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: var(--accent-gold);
+            box-shadow: 14px 14px 0px #000000;
+            animation: bouncyCount 1s infinite cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .countdown-number {
+            font-size: 12rem;
+            font-weight: 900;
+            color: #000000;
+        }
+
+        /* ================= TELA DE PRÉVIA DA PERGUNTA ================= */
+        #screen-preview {
+            justify-content: center;
+            align-items: center;
+            background:
+                radial-gradient(circle at top, rgba(99, 102, 241, 0.24), transparent 45%),
+                linear-gradient(135deg, #0f172a 0%, #111827 55%, #1e293b 100%);
+            color: #ffffff;
+        }
+
+        .preview-stage {
+            width: min(1200px, 94%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .preview-hint,
+        .preview-note {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #cbd5e1;
+            text-align: center;
+        }
+
+        .preview-question-card {
+            width: 100%;
+            min-height: 360px;
+            background: rgba(255, 255, 255, 0.98);
+            border: var(--border-thick);
+            border-radius: 28px;
+            box-shadow: 14px 14px 0 #000000;
+            padding: 48px 56px 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: visible;
+        }
+
+        .preview-question-card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(251, 191, 36, 0.12), rgba(99, 102, 241, 0.08));
+            pointer-events: none;
+        }
+
+        .preview-question-badge {
+            position: absolute;
+            top: -20px;
+            left: 30px;
+            background: var(--accent-gold);
+            border: var(--border-thin);
+            padding: 8px 20px;
+            border-radius: 14px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: #000;
+            box-shadow: 4px 4px 0 #000;
+            text-transform: uppercase;
+        }
+
+        .preview-question-text {
+            position: relative;
+            z-index: 1;
+            font-size: clamp(1.8rem, 3vw, 3rem);
+            line-height: 1.3;
+            font-weight: 900;
+            color: var(--text-dark);
+            max-width: 960px;
+            overflow-wrap: anywhere;
+            word-break: normal;
+            text-wrap: balance;
+        }
+
+        /* ================= TRANSIÇÃO ENTRE GUIAS ================= */
+        .question-transition-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 80;
+            pointer-events: none;
+            display: none;
+        }
+
+        .question-transition-card {
+            position: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.98);
+            border: var(--border-thick);
+            box-shadow: 12px 12px 0 #000000;
+            overflow: hidden;
+            padding: 24px 28px;
+            will-change: left, top, width, height, transform;
+        }
+
+        .question-transition-card .preview-question-badge,
+        .question-transition-card .preview-question-text {
+            position: relative;
+            top: auto;
+            left: auto;
+        }
+
+        .question-transition-card .preview-question-text {
+            font-size: clamp(1rem, 1.8vw, 1.6rem);
+            max-width: 100%;
+        }
+
+        /* ================= TELA 7: ESTRUTURA DE JOGO OTIMIZADA ================= */
+        #screen-game {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 28px 28px 24px;
+            height: 100%;
+        }
+
+        #screen-game.game-prep .game-top-section,
+        #screen-game.game-prep .game-middle-section,
+        #screen-game.game-prep .game-bottom-section {
+            opacity: 0;
+            transform: translateY(14px);
+            pointer-events: none;
+        }
+
+        #screen-game.game-live .game-top-section,
+        #screen-game.game-live .game-middle-section,
+        #screen-game.game-live .game-bottom-section {
+            opacity: 1;
+            transform: translateY(0);
+            pointer-events: auto;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        #screen-game.game-prep .question-panel,
+        #screen-game.game-prep .poem-panel {
+            box-shadow: 0 0 0 rgba(0,0,0,0);
+            transform: scale(0.985);
+        }
+
+        #screen-game.game-prep .question-panel {
+            animation: prepPulse 1.2s ease-in-out infinite;
+        }
+
+        @keyframes prepPulse {
+            0%, 100% { border-color: #000000; }
+            50% { border-color: var(--primary); }
+        }
+
+        /* Linha superior */
+        .game-top-section {
+            display: flex;
+            gap: 24px;
+            flex: 1;
+            min-height: 0;
+            margin-top: 16px;
+        }
+
+        .question-panel {
+            flex: 1.1;
+            background: #ffffff;
+            border: var(--border-thick);
+            border-radius: 24px;
+            padding: 28px 32px;
+            padding-top: 48px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 8px 8px 0px #000000;
+            position: relative;
+            min-width: 0;
+            overflow: visible;
+        }
+
+        .question-badge {
+            position: absolute;
+            top: -20px;
+            left: 24px;
+            background: var(--accent-gold);
+            border: var(--border-thin);
+            padding: 8px 22px;
+            font-size: 1.4rem;
+            font-weight: 900;
+            border-radius: 14px;
+            text-transform: uppercase;
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .question-text-area {
+            font-size: clamp(1.4rem, 2.2vw, 2.4rem);
+            font-weight: 850;
+            text-align: center;
+            line-height: 1.3;
+            color: var(--text-dark);
+            max-width: 100%;
+            overflow-wrap: anywhere;
+            word-break: normal;
+            text-wrap: balance;
+            max-height: 100%;
+            overflow-y: auto;
+            padding: 0 10px;
+        }
+
+        .poem-panel {
+            flex: 1.15;
+            background: #fffcf4;
+            border: var(--border-thick);
+            border-radius: 24px;
+            padding: 24px 32px;
+            box-shadow: 8px 8px 0px #000000;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            min-width: 0;
+        }
+
+        .poem-header {
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: var(--primary);
+            text-align: center;
+            margin-bottom: 14px;
+            border-bottom: 3px dashed #000000;
+            padding-bottom: 10px;
+            text-transform: uppercase;
+            flex-shrink: 0;
+        }
+
+        .poem-body-text {
+            font-family: 'Lora', serif;
+            font-size: 1.25rem;
+            line-height: 1.65;
+            white-space: pre-line;
+            color: #1e293b;
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            padding-right: 6px;
+        }
+
+        .poem-body-text.two-columns {
+            /* Sem colunas — mantém fonte legível com scroll */
+            column-count: 1;
+            font-size: 1.15rem;
+            line-height: 1.6;
+        }
+
+        .poem-body-text::-webkit-scrollbar {
+            width: 8px;
+        }
+        .poem-body-text::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+        }
+        .poem-body-text::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        /* Barra de tempo */
+        .game-middle-section {
+            margin: 12px 0;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 38px;
+            background: #e2e8f0;
+            border: var(--border-thick);
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 5px 5px 0px #000000;
+        }
+
+        .progress-bar-fill {
+            width: 100%;
+            height: 100%;
+            background: #25d366;
+            transition: width 0.1s linear;
+        }
+
+        .progress-timer-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-weight: 900;
+            font-size: 1.3rem;
+            color: #000000;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Alternativas */
+        .game-bottom-section {
+            height: 220px;
+        }
+
+        .answers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            height: 100%;
+            min-height: 0;
+        }
+
+        .btn-option {
+            border: var(--border-thick);
+            border-radius: 20px;
+            color: #ffffff;
+            font-size: 1.4rem;
+            font-weight: 900;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            padding: 14px 28px;
+            text-align: left;
+            transition: all 0.12s cubic-bezier(0.175, 0.885, 0.32, 1.25);
+        }
+
+        .btn-option:hover:not(:disabled) {
+            filter: brightness(1.1);
+            transform: translate(-3px, -3px);
+        }
+
+        .btn-option:active:not(:disabled) {
+            transform: translate(3px, 3px);
+        }
+
+        .btn-opt-0 { background-color: var(--color-btn1); box-shadow: 4px 4px 0px #000000; }
+        .btn-opt-1 { background-color: var(--color-btn2); box-shadow: 4px 4px 0px #000000; }
+        .btn-opt-2 { background-color: var(--color-btn3); box-shadow: 4px 4px 0px #000000; color: #000000; }
+        .btn-opt-3 { background-color: var(--color-btn4); box-shadow: 4px 4px 0px #000000; }
+
+        .btn-option.correct-choice {
+            background-color: #25d366 !important;
+            color: #ffffff !important;
+            transform: scale(1.02) !important;
+            box-shadow: 4px 4px 0px #000000 !important;
+        }
+
+        .btn-option.wrong-choice {
+            background-color: #ff5964 !important;
+            color: #ffffff !important;
+            opacity: 0.15;
+            box-shadow: none !important;
+            transform: translate(4px, 4px) !important;
+        }
+
+        .btn-option:disabled {
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        .btn-finish-game {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+            z-index: 20;
+            background: #ef4444;
+            color: #ffffff;
+            border: var(--border-thick);
+            border-radius: 16px;
+            padding: 14px 18px;
+            font-size: 1.05rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 5px 5px 0 #000000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+        }
+
+        .btn-finish-game:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 7px 7px 0 #000000;
+            filter: brightness(1.04);
+        }
+
+        .btn-finish-game:active {
+            transform: translate(3px, 3px);
+            box-shadow: 0 0 0 #000000;
+        }
+
+
+        /* ================= TELA 8: PÓDIO E APRESENTAÇÃO FINAL ================= */
+        #screen-score {
+            justify-content: space-between;
+            align-items: center;
+            background: #0f172a;
+            color: #ffffff;
+            padding: 50px;
+        }
+
+        .endgame-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            text-shadow: 5px 5px 0px #000000;
+            z-index: 5;
+        }
+
+        .podium-container {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 35px;
+            width: 100%;
+            height: 420px;
+            margin-top: 20px;
+            z-index: 5;
+        }
+
+        .podium-column {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 4px solid #ffffff;
+            border-radius: 20px 20px 0 0;
+            color: #000000;
+            font-weight: 900;
+            position: relative;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+            opacity: 0;
+            transform: translateY(100px);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .podium-column.revealed {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .podium-column .rank-label {
+            position: absolute;
+            top: -70px;
+            background: #ffffff;
+            border: 3px solid #000000;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.4rem;
+            box-shadow: 4px 4px 0px #000000;
+        }
+
+        .podium-column .team-name {
+            font-size: 1.7rem;
+            color: #ffffff;
+            margin-bottom: 15px;
+            position: absolute;
+            top: -120px;
+            text-align: center;
+            width: 220px;
+            text-transform: uppercase;
+            text-shadow: 2px 2px 0px #000000;
+        }
+
+        .podium-column .points-box {
+            font-size: 2.2rem;
+            margin-top: 24px;
+        }
+
+        .podium-1st { width: 260px; height: 240px; background: var(--accent-gold); order: 2; }
+        .podium-1st .rank-label { background: var(--accent-gold); }
+        .podium-2nd { width: 230px; height: 180px; background: #e2e8f0; order: 1; }
+        .podium-3rd { width: 230px; height: 130px; background: #cd7f32; order: 3; }
+
+        .single-player-score-box {
+            background: rgba(255, 255, 255, 0.1);
+            border: 4px solid #ffffff;
+            padding: 50px 90px;
+            border-radius: 24px;
+            text-align: center;
+            z-index: 5;
+            box-shadow: 10px 10px 0px #000000;
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .single-player-score-box.revealed {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .single-score-val {
+            font-size: 8rem;
+            font-weight: 900;
+            color: var(--accent-gold);
+            text-shadow: 5px 5px 0px #000000;
+        }
+
+        #fireworks-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        /* Keyframes de Animações do Jogo */
+
+        .question-text-area::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .question-text-area::-webkit-scrollbar-thumb {
+            background: rgba(15, 23, 42, 0.22);
+            border-radius: 999px;
+        }
+
+        .question-text-area::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); opacity: 0.8; }
+            70% { transform: scale(0.9); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        @keyframes popScale {
+            0% { transform: scale(0.7); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        @keyframes bouncyCount {
+            0% { transform: scale(0.7); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+    
+        /* ===== Enhancements for presentation ===== */
+        body {
+            background:
+                radial-gradient(circle at top left, rgba(99, 102, 241, 0.28), transparent 35%),
+                radial-gradient(circle at top right, rgba(251, 191, 36, 0.20), transparent 28%),
+                radial-gradient(circle at bottom center, rgba(37, 211, 102, 0.16), transparent 30%),
+                var(--bg-gradient);
+            position: relative;
+        }
+
+        body::before,
+        body::after {
+            content: "";
+            position: fixed;
+            inset: auto;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            filter: blur(26px);
+            opacity: 0.55;
+            pointer-events: none;
+            z-index: 0;
+            animation: driftGlow 10s ease-in-out infinite alternate;
+        }
+
+        body::before {
+            left: -90px;
+            bottom: -110px;
+            background: rgba(99, 102, 241, 0.24);
+        }
+
+        body::after {
+            right: -90px;
+            top: 70px;
+            background: rgba(251, 191, 36, 0.16);
+            animation-delay: -3s;
+        }
+
+        #game-container {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.97);
+            z-index: 1;
+        }
+
+        .screen {
+            opacity: 0;
+            transform: translateY(10px) scale(0.995);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+
+        .screen.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        #screen-home {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.95), rgba(248,250,252,0.98)),
+                #fafafa;
+        }
+
+        .home-logo-area h2 {
+            text-shadow: 2px 2px 0 #fff;
+        }
+
+        .home-logo-area h1 {
+            text-shadow: 6px 6px 0 rgba(0, 0, 0, 0.12);
+        }
+
+        .home-button-group {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn-play {
+            width: 100%;
+            margin-top: 24px;
+            padding: 24px 32px;
+            font-size: 2rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            color: #ffffff;
+            border: 4px solid #000000;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #22c55e 0%, #16a34a 50%, #0f766e 100%);
+            box-shadow: 7px 7px 0 #000000;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.15s ease, filter 0.15s ease;
+            letter-spacing: 2px;
+        }
+
+        .btn-play:hover {
+            transform: translate(-3px, -3px) scale(1.01);
+            box-shadow: 10px 10px 0 #000000;
+            filter: brightness(1.04);
+        }
+
+        .btn-play:active {
+            transform: translate(5px, 5px);
+            box-shadow: 0 0 0 #000000;
+        }
+
+        .config-wrapper {
+            background:
+                linear-gradient(180deg, rgba(255,255,255,0.97), rgba(248,250,252,0.98));
+            border: 4px solid #000000;
+        }
+
+        .config-field {
+            background: rgba(248, 250, 252, 0.95);
+            border: 2px solid rgba(0, 0, 0, 0.12);
+            border-radius: 18px;
+            padding: 18px 20px;
+            box-shadow: 3px 3px 0 rgba(0,0,0,0.08);
+        }
+
+        .config-control-group select,
+        .config-control-group input {
+            min-width: 160px;
+        }
+
+        .modal-overlay {
+            backdrop-filter: blur(7px);
+        }
+
+        .btn-start, .btn-study, .btn-close-modal {
+            letter-spacing: 1px;
+        }
+
+        .btn-option {
+            min-height: 90px;
+        }
+
+        .poem-panel, .question-panel, .config-wrapper, .study-modal-card {
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .poem-panel:hover, .question-panel:hover, .config-wrapper:hover, .study-modal-card:hover {
+            transform: translateY(-1px);
+        }
+
+        .btn-option:focus-visible,
+        .btn-action:focus-visible,
+        .btn-play:focus-visible,
+        .config-control-group input:focus-visible,
+        .config-control-group select:focus-visible,
+        .btn-close-modal:focus-visible {
+            outline: 3px solid rgba(99, 102, 241, 0.35);
+            outline-offset: 3px;
+        }
+
+        @keyframes driftGlow {
+            from { transform: translateY(0px) scale(1); }
+            to { transform: translateY(-18px) scale(1.06); }
+        }
+
+        @media (max-width: 900px) {
+            #game-container {
+                width: 100%;
+                height: 95vh;
+                border-radius: 22px;
+            }
+
+            .home-logo-area h1 {
+                font-size: 3.4rem;
+            }
+
+            .home-logo-area h2 {
+                font-size: 1.2rem;
+                letter-spacing: 4px;
+            }
+
+            .home-button-group {
+                gap: 14px;
+            }
+
+            .btn-action {
+                padding: 16px 28px;
+                font-size: 1.25rem;
+            }
+
+            .config-wrapper {
+                padding: 22px;
+            }
+
+            .config-field {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .config-control-group {
+                width: 100%;
+                justify-content: space-between;
+                flex-wrap: wrap;
+            }
+
+            .config-control-group select,
+            .config-control-group input {
+                width: 100%;
+            }
+
+            .question-text-area {
+                font-size: 1.35rem;
+            }
+
+            .game-top-section {
+                flex-direction: column;
+                height: auto;
+            }
+
+            .question-panel, .poem-panel {
+                min-height: 180px;
+            }
+
+            .answers-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div id="game-container">
+
+        <!-- ================= TELA 1 & 9: HOME SCREEN ================= -->
+        <div id="screen-home" class="screen active">
+            <div class="home-logo-area">
+                <h2>Projeto Fli Agos</h2>
+                <h1>Poemas</h1>
+            </div>
+            
+            <div class="home-button-group">
+                <button class="btn-action btn-start" onclick="showScreen('screen-config')">Iniciar</button>
+                <button class="btn-action btn-study" onclick="toggleStudyModal(true)">Estudar</button>
+            </div>
+            
+            <div class="home-footer">
+                <span>Alunos: Samuel Nunes, Samuel Castanheira, Gabriel, Luis Miguel</span>
+                <span>Turma: 8 D</span>
+            </div>
+        </div>
+
+        <!-- ================= TELA 2: CONFIGURAÇÕES DA PARTIDA ================= -->
+        <div id="screen-config" class="screen">
+            <div class="config-wrapper">
+                <h2>Configurar Partida</h2>
+                
+                <div class="config-form-grid">
+                    <div class="config-field">
+                        <label>Modo de Jogo:</label>
+                        <div class="config-control-group">
+                            <select id="cfg-modo" onchange="toggleFilaOption(this.value)">
+                                <option value="individual">Individual</option>
+                                <option value="equipes">Equipes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="config-field" id="row-num-filas" style="display: none;">
+                        <label>Número de Equipes:</label>
+                        <div class="config-control-group">
+                            <input type="number" id="cfg-num-filas" value="2" min="2" max="10" oninput="syncQuestionConstraints()" onblur="validateClampValue(this, 2, 10)">
+                            <span class="range-helper-text">(2 a 10 equipes)</span>
+                        </div>
+                    </div>
+
+                    <div class="config-field">
+                        <label>Quantidade de Perguntas:</label>
+                        <div class="config-control-group">
+                            <input type="number" id="cfg-perguntas" value="5" min="5" max="15" onblur="validateClampValue(this, 5, 15)">
+                            <span class="range-helper-text" id="question-range-helper">(modo individual: mínimo 5)</span>
+                        </div>
+                    </div>
+
+                    <div class="config-field">
+                        <label>Alternativas por Pergunta:</label>
+                        <div class="config-control-group">
+                            <input type="number" id="cfg-alternativas" value="4" min="2" max="4" onblur="validateClampValue(this, 2, 4)">
+                            <span class="range-helper-text">(2 a 4 opções)</span>
+                        </div>
+                    </div>
+
+                    <div class="config-field">
+                        <label>Quantidade de Poemas:</label>
+                        <div class="config-control-group">
+                            <input type="number" id="cfg-poemas" value="4" min="1" max="4" onblur="validateClampValue(this, 1, 4)">
+                            <span class="range-helper-text">(1 a 4 poemas)</span>
+                        </div>
+                    </div>
+
+                    <div class="config-field">
+                        <label>Tempo por Pergunta (s):</label>
+                        <div class="config-control-group">
+                            <input type="number" id="cfg-tempo" value="30" min="10" max="60" onblur="validateClampValue(this, 10, 60)">
+                            <span class="range-helper-text">(10s a 60s)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-play" onclick="runCountdownAnimation()">Jogar</button>
+            </div>
+        </div>
+
+        <!-- ================= MODAL DE AJUDA RÁPIDA ================= -->
+        <div class="modal-overlay" id="study-modal">
+            <div class="study-modal-card">
+                <div class="study-modal-header">
+                    <h3>Ajuda rápida do jogo</h3>
+                    <button class="btn-close-modal" onclick="toggleStudyModal(false)">X</button>
+                </div>
+                <div class="study-modal-body">
+                    <div class="concept-item">
+                        <h4>Metáfora</h4>
+                        <p>É quando uma coisa representa outra de um jeito mais poético.</p>
+                        <em>Exemplo: “a vida é um ciclo”</em>
+                    </div>
+                    <div class="concept-item">
+                        <h4>Comparação</h4>
+                        <p>É quando o texto usa palavras como “como” ou “tal qual” para comparar.</p>
+                        <em>Exemplo: “como flores que são”</em>
+                    </div>
+                    <div class="concept-item">
+                        <h4>Personificação</h4>
+                        <p>É quando algo sem vida parece agir como pessoa.</p>
+                        <em>Exemplo: “o universo fala”</em>
+                    </div>
+                    <div class="concept-item">
+                        <h4>Antítese</h4>
+                        <p>É quando aparecem ideias opostas no mesmo trecho.</p>
+                        <em>Exemplo: “vivo, não morto”</em>
+                    </div>
+                    <div class="concept-item" style="grid-column: span 2;">
+                        <h4>Paradoxo</h4>
+                        <p>É quando duas ideias contrárias aparecem juntas, mas fazem sentido no poema.</p>
+                        <em>Exemplo: “um pouco do nada”</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TELAS 3-6: CONTAGEM DE ENTRADA REGRESSIVA ================= -->
+        <div id="screen-countdown" class="screen">
+            <div class="countdown-frame" id="countdown-box">
+                <span class="countdown-number" id="countdown-text">3</span>
+            </div>
+        </div>
+
+        <!-- ================= TELA 6.5: PRÉVIA DA PERGUNTA ================= -->
+        <div id="screen-preview" class="screen">
+            <div class="preview-stage">
+                <div class="preview-hint">Olhe com calma ✨</div>
+                <div class="preview-question-card" id="preview-question-card">
+                    <div class="preview-question-badge" id="preview-question-badge">Leia e pense</div>
+                    <div class="preview-question-text" id="preview-question-text">A pergunta vai aparecer aqui.</div>
+                </div>
+                <div class="preview-note">Depois aparecem as opções.</div>
+            </div>
+        </div>
+
+        <div class="question-transition-overlay" id="question-transition-overlay">
+            <div class="question-transition-card" id="question-transition-card"></div>
+        </div>
+
+        <!-- ================= TELA 7: JOGO PRINCIPAL ================= -->
+        <div id="screen-game" class="screen">
+            <button class="btn-finish-game" onclick="endGameNow()">Finalizar jogo</button>
+            <div class="game-top-section">
+                <div class="question-panel" id="game-question-panel">
+                    <span class="question-badge" id="question-label-index">Pergunta 1 de 5</span>
+                    <div class="question-text-area" id="question-text">A pergunta vai aparecer aqui.</div>
+                </div>
+                <div class="poem-panel">
+                    <div class="poem-header" id="poem-title">Trecho do poema</div>
+                    <div class="poem-body-text" id="poem-text">Leia só o trecho que importa.</div>
+                </div>
+            </div>
+
+            <div class="game-middle-section">
+                <div class="progress-track">
+                    <div class="progress-bar-fill" id="timer-bar"></div>
+                    <span class="progress-timer-text" id="timer-text-seconds">30s restantes</span>
+                </div>
+            </div>
+
+            <div class="game-bottom-section">
+                <div class="answers-grid" id="options-area">
+                    <!-- Botões injetados dinamicamente via JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= TELA 8: PONTUAÇÃO FINAL ================= -->
+        <div id="screen-score" class="screen">
+            <canvas id="fireworks-canvas"></canvas>
+            <div class="endgame-title">Resultado final</div>
+            
+            <div class="podium-container" id="podium-area" style="display: none;">
+                <!-- Pódios injetados dinamicamente -->
+            </div>
+
+            <div class="single-player-score-box" id="single-score-area" style="display: none;">
+                <div style="font-size: 2.4rem; font-weight: 800; color: #94a3b8; text-transform: uppercase;">Sua Pontuação Final:</div>
+                <div class="single-score-val" id="single-score-val">0</div>
+                <div style="font-size: 2rem; font-weight: 900; color: var(--accent-gold); text-transform: uppercase; margin-top: 20px;">Ótimo trabalho!</div>
+            </div>
+        </div>
+
+    </div>
+
+    
+<script>
+/* ================= BANCO DE POEMAS E PERGUNTAS ================= */
+const poemasData = [
+    {
+        id: 1,
+        title: "A Terra é Nossa — Patativa do Assaré",
+        excerpt: `A terra é um bem comum
+Que pertence a cada um.
+
+Deus fez a grande Natura
+Mas não passou escritura
+Da terra para ninguém.`
+    },
+    {
+        id: 2,
+        title: "O Poeta da Roça — Patativa do Assaré",
+        excerpt: `Sou fio das mata, cantô da mão grossa,
+Trabaio na roça, de inverno e de estio.
+A minha chupana é tapada de barro,
+Só fumo cigarro de paia de mio.`
+    },
+    {
+        id: 3,
+        title: "Tecendo a Manhã — João Cabral de Melo Neto",
+        excerpt: `Um galo sozinho não tece uma manhã:
+ele precisará sempre de outros galos.
+
+De um que apanhe esse grito que ele
+e o lance a outro; de um outro galo.`
+    },
+    {
+        id: 4,
+        title: "Morte e Vida Severina — João Cabral de Melo Neto",
+        excerpt: `Somos muitos Severinos
+iguais em tudo na vida:
+
+no mesmo ventre crescido
+sobre as mesmas pernas finas.`
+    }
+];
+
+const questoesData = [
+    {
+        pId: 2,
+        type: "figura",
+        trecho: `Sou fio das mata, cantô da mão grossa`,
+        q: `No trecho: "Sou fio das mata, cantô da mão grossa", qual figura de linguagem aparece?`,
+        poemContext: `Sou fio das mata, cantô da mão grossa,
+Trabaio na roça, de inverno e de estio.
+A minha chupana é tapada de barro,
+Só fumo cigarro de paia de mio.`,
+        right: "Metáfora",
+        wrongs: ["Comparação", "Personificação", "Paradoxo"]
+    },
+    {
+        pId: 3,
+        type: "figura",
+        trecho: `Um galo sozinho não tece uma manhã`,
+        q: `No trecho: "Um galo sozinho não tece uma manhã", qual figura de linguagem aparece?`,
+        poemContext: `Um galo sozinho não tece uma manhã:
+ele precisará sempre de outros galos.
+
+De um que apanhe esse grito que ele
+e o lance a outro; de um outro galo.`,
+        right: "Personificação",
+        wrongs: ["Metáfora", "Comparação", "Antítese"]
+    },
+    {
+        pId: 3,
+        type: "figura",
+        trecho: `De um que apanhe esse grito que ele / e o lance a outro; de um outro galo`,
+        q: `No trecho: "De um que apanhe esse grito que ele / e o lance a outro", qual figura de linguagem aparece?`,
+        poemContext: `Um galo sozinho não tece uma manhã:
+ele precisará sempre de outros galos.
+
+De um que apanhe esse grito que ele
+e o lance a outro; de um outro galo.`,
+        right: "Personificação",
+        wrongs: ["Metáfora", "Comparação", "Paradoxo"]
+    },
+    {
+        pId: 1,
+        type: "figura",
+        trecho: `Deus fez a grande Natura / Mas não passou escritura`,
+        q: `No trecho: "Deus fez a grande Natura / Mas não passou escritura", qual figura de linguagem aparece?`,
+        poemContext: `A terra é um bem comum
+Que pertence a cada um.
+
+Deus fez a grande Natura
+Mas não passou escritura
+Da terra para ninguém.`,
+        right: "Personificação",
+        wrongs: ["Metáfora", "Comparação", "Antítese"]
+    },
+    {
+        pId: 4,
+        type: "figura",
+        trecho: `Somos muitos Severinos / iguais em tudo na vida`,
+        q: `No trecho: "Somos muitos Severinos / iguais em tudo na vida", qual figura de linguagem aparece quando o autor aproxima os personagens pela semelhança?`,
+        poemContext: `Somos muitos Severinos
+iguais em tudo na vida:
+
+no mesmo ventre crescido
+sobre as mesmas pernas finas.`,
+        right: "Comparação",
+        wrongs: ["Metáfora", "Personificação", "Paradoxo"]
+    },
+    {
+        pId: 2,
+        type: "figura",
+        trecho: `Meu pai, coitadinho! vivia sem cobre`,
+        q: `No trecho: "Meu pai, coitadinho! vivia sem cobre", qual figura de linguagem aparece ao trocar "dinheiro" por outra palavra?`,
+        poemContext: `Não tenho sabença, pois nunca estudei,
+Apenas eu sei o meu nome assiná.
+Meu pai, coitadinho! vivia sem cobre,
+E o fio do pobre não pode estudá.`,
+        right: "Metáfora",
+        wrongs: ["Comparação", "Antítese", "Personificação"]
+    },
+    {
+        pId: 1,
+        type: "figura",
+        trecho: `A terra é um bem comum / Que pertence a cada um`,
+        q: `No trecho: "A terra é um bem comum / Que pertence a cada um", qual figura de linguagem aparece ao falar da terra de um jeito mais simbólico?`,
+        poemContext: `A terra é um bem comum
+Que pertence a cada um.
+
+Deus fez a grande Natura
+Mas não passou escritura
+Da terra para ninguém.`,
+        right: "Metáfora",
+        wrongs: ["Comparação", "Antítese", "Paradoxo"]
+    },
+    {
+        pId: 4,
+        type: "figura",
+        trecho: `no mesmo ventre crescido / sobre as mesmas pernas finas`,
+        q: `No trecho: "no mesmo ventre crescido / sobre as mesmas pernas finas", qual figura de linguagem aparece ao juntar imagens parecidas?`,
+        poemContext: `Somos muitos Severinos
+iguais em tudo na vida:
+
+no mesmo ventre crescido
+sobre as mesmas pernas finas.`,
+        right: "Comparação",
+        wrongs: ["Metáfora", "Personificação", "Antítese"]
+    },
+    {
+        pId: 2,
+        type: "figura",
+        trecho: `Não tenho sabença, pois nunca estudei`,
+        q: `No trecho: "Não tenho sabença, pois nunca estudei", qual figura de linguagem aparece ao falar de forma simples e direta?`,
+        poemContext: `Não tenho sabença, pois nunca estudei,
+Apenas eu sei o meu nome assiná.
+Meu pai, coitadinho! vivia sem cobre,
+E o fio do pobre não pode estudá.`,
+        right: "Metáfora",
+        wrongs: ["Comparação", "Paradoxo", "Personificação"]
+    },
+    {
+        pId: 3,
+        type: "figura",
+        trecho: `ele precisará sempre de outros galos`,
+        q: `No trecho: "ele precisará sempre de outros galos", qual figura de linguagem aparece quando o poeta dá importância à ação coletiva?`,
+        poemContext: `Um galo sozinho não tece uma manhã:
+ele precisará sempre de outros galos.
+
+De um que apanhe esse grito que ele
+e o lance a outro; de um outro galo.`,
+        right: "Personificação",
+        wrongs: ["Metáfora", "Comparação", "Antítese"]
+    },
+    {
+        pId: 1,
+        type: "figura",
+        trecho: `Da terra para ninguém`,
+        q: `No trecho: "Da terra para ninguém", qual figura de linguagem aparece ao reforçar a ideia de posse de forma simbólica?`,
+        poemContext: `A terra é um bem comum
+Que pertence a cada um.
+
+Deus fez a grande Natura
+Mas não passou escritura
+Da terra para ninguém.`,
+        right: "Metáfora",
+        wrongs: ["Comparação", "Personificação", "Paradoxo"]
+    },
+    {
+        pId: 4,
+        type: "figura",
+        trecho: `iguais em tudo na vida`,
+        q: `No trecho: "iguais em tudo na vida", qual figura de linguagem aparece ao aproximar pessoas pela semelhança?`,
+        poemContext: `Somos muitos Severinos
+iguais em tudo na vida:
+
+no mesmo ventre crescido
+sobre as mesmas pernas finas.`,
+        right: "Comparação",
+        wrongs: ["Metáfora", "Antítese", "Paradoxo"]
+    },
+    {
+        pId: 1,
+        type: "conteudo",
+        trecho: `A terra é um bem comum / Que pertence a cada um`,
+        q: `No trecho: "A terra é um bem comum / Que pertence a cada um", qual é a ideia principal?`,
+        poemContext: `A terra é um bem comum
+Que pertence a cada um.
+
+Deus fez a grande Natura
+Mas não passou escritura
+Da terra para ninguém.`,
+        right: "A terra não deve ficar só com uma pessoa.",
+        wrongs: ["A terra pertence apenas ao governo.", "A terra serve só para vender.", "A terra é inútil para o povo."]
+    },
+    {
+        pId: 2,
+        type: "conteudo",
+        trecho: `Sou fio das mata, cantô da mão grossa`,
+        q: `No verso: "Sou fio das mata, cantô da mão grossa", o poeta mostra que ele...`,
+        poemContext: `Sou fio das mata, cantô da mão grossa,
+Trabaio na roça, de inverno e de estio.
+A minha chupana é tapada de barro,
+Só fumo cigarro de paia de mio.`,
+        right: "vem do campo e fala da própria origem.",
+        wrongs: ["mora só na cidade.", "não gosta de poesia.", "não trabalha com ninguém."]
+    },
+    {
+        pId: 3,
+        type: "conteudo",
+        trecho: `Um galo sozinho não tece uma manhã`,
+        q: `No verso: "Um galo sozinho não tece uma manhã", qual ideia aparece?`,
+        poemContext: `Um galo sozinho não tece uma manhã:
+ele precisará sempre de outros galos.
+
+De um que apanhe esse grito que ele
+e o lance a outro; de um outro galo.`,
+        right: "Ninguém faz tudo sozinho.",
+        wrongs: ["O galo cria o dia.", "A manhã nasce por acaso.", "Só existe manhã no campo."]
+    }
+];
+
+let gameConfig = { perguntas: 5, alternativas: 4, poemas: 4, tempo: 30 };
+let gameMode = "individual";
+let teamCount = 2;
+
+let activeQuestionsList = [];
+let currentQuestionIndex = 0;
+let singlePlayerScore = 0;
+let teamScores = [];
+let currentTeamTurnIndex = 0;
+
+let timeOfQuestionStart = 0;
+let timerAnimFrame = null;
+let countdownInterval = null;
+let countdownTimeout = null;
+let previewTimeout = null;
+let transitionAnimTimeout = null;
+let questionRevealTimeout = null;
+let postGameTimeouts = [];
+let fireworksTimeout = null;
+
+function clearAllTimers() {
+    if (timerAnimFrame) cancelAnimationFrame(timerAnimFrame);
+    timerAnimFrame = null;
+
+    if (countdownInterval) clearInterval(countdownInterval);
+    countdownInterval = null;
+
+    if (countdownTimeout) clearTimeout(countdownTimeout);
+    countdownTimeout = null;
+
+    if (previewTimeout) clearTimeout(previewTimeout);
+    previewTimeout = null;
+
+    if (transitionAnimTimeout) clearTimeout(transitionAnimTimeout);
+    transitionAnimTimeout = null;
+
+    if (questionRevealTimeout) clearTimeout(questionRevealTimeout);
+    questionRevealTimeout = null;
+
+    if (fireworksTimeout) clearTimeout(fireworksTimeout);
+    fireworksTimeout = null;
+
+    if (postGameTimeouts.length) {
+        postGameTimeouts.forEach(id => clearTimeout(id));
+        postGameTimeouts = [];
+    }
+
+    const overlay = document.getElementById('question-transition-overlay');
+    if (overlay) overlay.style.display = 'none';
+}
+
+function validateClampValue(inputEl, min, max) {
+    if (!inputEl) return min;
+    let value = parseInt(inputEl.value, 10);
+    if (Number.isNaN(value)) value = min;
+    value = Math.max(min, Math.min(max, value));
+    inputEl.value = String(value);
+    return value;
+}
+
+function shuffleArray(array) {
+    const copy = [...array];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+}
+
+function getMinimumQuestionsCount() {
+    return gameMode === "equipes" ? teamCount : 5;
+}
+
+function syncQuestionConstraints() {
+    const minQuestions = getMinimumQuestionsCount();
+    const perguntasInput = document.getElementById('cfg-perguntas');
+    const helper = document.getElementById('question-range-helper');
+
+    if (perguntasInput) {
+        perguntasInput.min = String(minQuestions);
+        perguntasInput.value = String(validateClampValue(perguntasInput, minQuestions, 15));
+    }
+
+    if (helper) {
+        helper.innerText = gameMode === "equipes"
+            ? `(modo equipes: mínimo ${minQuestions})`
+            : `(modo individual: mínimo 5)`;
+    }
+
+    return minQuestions;
+}
+
+function setGameViewState(state) {
+    const gameScreen = document.getElementById('screen-game');
+    if (!gameScreen) return;
+    gameScreen.classList.remove('game-prep', 'game-live');
+    gameScreen.classList.add(state);
+}
+
+function getCurrentQuestionData() {
+    return activeQuestionsList[currentQuestionIndex] || null;
+}
+
+function getCurrentPoemData() {
+    const currentQ = getCurrentQuestionData();
+    if (!currentQ) return null;
+    return poemasData.find(p => p.id === currentQ.poemId) || null;
+}
+
+function gameplayTextMode() {
+    if (gameMode === "equipes") {
+        return `Equipe: ${teamScores[currentTeamTurnIndex]?.name || 'Equipe'}`;
+    }
+    return `Pergunta ${currentQuestionIndex + 1} de ${gameConfig.perguntas}`;
+}
+
+function toggleStudyModal(isOpen) {
+    const modal = document.getElementById('study-modal');
+    if (!modal) return;
+    modal.classList.toggle('active', !!isOpen);
+}
+
+function toggleFilaOption(modeValue) {
+    gameMode = modeValue;
+    const rowTeams = document.getElementById('row-num-filas');
+    if (!rowTeams) return;
+
+    if (gameMode === "equipes") {
+        rowTeams.style.display = "flex";
+    } else {
+        rowTeams.style.display = "none";
+    }
+    syncQuestionConstraints();
+}
+
+function showScreen(screenId, keepTimers = false) {
+    toggleStudyModal(false);
+    if (!keepTimers) clearAllTimers();
+
+    document.querySelectorAll('.screen').forEach(scr => scr.classList.remove('active'));
+    const targetScreen = document.getElementById(screenId);
+    if (targetScreen) targetScreen.classList.add('active');
+}
+
+function resetGameState() {
+    clearAllTimers();
+    activeQuestionsList = [];
+    currentQuestionIndex = 0;
+    singlePlayerScore = 0;
+    teamScores = [];
+    currentTeamTurnIndex = 0;
+
+    const optionsArea = document.getElementById('options-area');
+    if (optionsArea) optionsArea.innerHTML = '';
+}
+
+function prepareQuizData() {
+    const shuffledPoems = shuffleArray(poemasData);
+    const selectedPoems = shuffledPoems.slice(0, gameConfig.poemas);
+    const selectedIds = selectedPoems.map(p => p.id);
+
+    const pool = questoesData.filter(q => selectedIds.includes(q.pId));
+    const figureQuestions = pool.filter(q => q.type === "figura");
+    const contentQuestions = pool.filter(q => q.type !== "figura");
+
+    const figureTarget = Math.min(figureQuestions.length, Math.max(1, Math.round(gameConfig.perguntas * 0.8)));
+    const contentTarget = Math.max(0, gameConfig.perguntas - figureTarget);
+
+    const selectedFigure = shuffleArray(figureQuestions).slice(0, figureTarget);
+    const selectedContent = shuffleArray(contentQuestions).slice(0, contentTarget);
+
+    let candidateQuestions = shuffleArray([...selectedFigure, ...selectedContent]);
+
+    if (candidateQuestions.length === 0) candidateQuestions = [...questoesData].slice(0, gameConfig.perguntas);
+
+    while (candidateQuestions.length < gameConfig.perguntas) {
+        candidateQuestions.push(candidateQuestions[candidateQuestions.length % candidateQuestions.length]);
+    }
+
+    candidateQuestions = shuffleArray(candidateQuestions);
+
+    activeQuestionsList = [];
+    for (let i = 0; i < gameConfig.perguntas; i++) {
+        const questionRef = candidateQuestions[i % candidateQuestions.length];
+        const optionsList = [questionRef.right, ...shuffleArray(questionRef.wrongs).slice(0, gameConfig.alternativas - 1)];
+        activeQuestionsList.push({
+            text: questionRef.q,
+            excerpt: questionRef.trecho,
+            poemId: questionRef.pId,
+            type: questionRef.type || "conteudo",
+            options: shuffleArray(optionsList),
+            correct: questionRef.right
+        });
+    }
+    currentQuestionIndex = 0;
+}
+
+function renderGameQuestionBase() {
+    const currentQ = getCurrentQuestionData();
+    const currentP = getCurrentPoemData();
+    if (!currentQ || !currentP) return;
+
+    document.getElementById('question-label-index').innerText = gameplayTextMode();
+    document.getElementById('question-text').innerText = currentQ.q || currentQ.text || '';
+    document.getElementById('poem-title').innerText = currentP.title;
+
+    const poemText = document.getElementById('poem-text');
+    poemText.innerText = currentQ.poemContext || currentP.excerpt || currentQ.excerpt || currentQ.trecho || '';
+    poemText.scrollTop = 0;
+
+    document.getElementById('timer-bar').style.width = '100%';
+    document.getElementById('timer-bar').style.backgroundColor = "#25d366";
+    document.getElementById('timer-text-seconds').innerText = `${gameConfig.tempo}s restantes`;
+}
+
+function buildAnswerButtons(disableButtons = false) {
+    const currentQ = getCurrentQuestionData();
+    const optArea = document.getElementById('options-area');
+    if (!currentQ || !optArea) return;
+
+    optArea.innerHTML = '';
+    optArea.style.gridTemplateColumns = gameConfig.alternativas === 2 ? '1fr' : '1fr 1fr';
+
+    const icons = ['▲', '◆', '●', '■'];
+
+    currentQ.options.forEach((choice, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `btn-option btn-opt-${idx}`;
+        btn.disabled = !!disableButtons;
+        btn.innerHTML = `<span style="font-size: 1.4rem; margin-right: 14px;">${icons[idx] || '•'}</span><span>${choice}</span>`;
+        btn.onclick = () => submitChoice(btn, choice === currentQ.correct);
+        optArea.appendChild(btn);
+    });
+}
+
+function showQuestionPreview() {
+    clearAllTimers();
+    const currentQ = getCurrentQuestionData();
+    if (!currentQ) {
+        displayFinalPodium();
+        return;
+    }
+
+    showScreen('screen-preview');
+    document.getElementById('preview-question-badge').innerText = gameplayTextMode();
+    document.getElementById('preview-question-text').innerText = currentQ.q || currentQ.text || '';
+
+    previewTimeout = setTimeout(beginQuestionTransition, 8000);
+}
+
+function beginQuestionTransition() {
+    clearAllTimers();
+
+    const currentQ = getCurrentQuestionData();
+    const currentP = getCurrentPoemData();
+    if (!currentQ || !currentP) {
+        showScreen('screen-game');
+        setGameViewState('game-live');
+        renderGameQuestionBase();
+        buildAnswerButtons(false);
+        startQuestionTimer();
+        return;
+    }
+
+    const previewCard = document.getElementById('preview-question-card');
+    const overlay = document.getElementById('question-transition-overlay');
+    const transitionCard = document.getElementById('question-transition-card');
+    const gameQuestionPanel = document.getElementById('game-question-panel');
+
+    showScreen('screen-game');
+    setGameViewState('game-prep');
+    renderGameQuestionBase();
+    buildAnswerButtons(true);
+
+    if (!previewCard || !overlay || !transitionCard || !gameQuestionPanel) {
+        setGameViewState('game-live');
+        buildAnswerButtons(false);
+        startQuestionTimer();
+        return;
+    }
+
+    const fromRect = previewCard.getBoundingClientRect();
+    const toRect = gameQuestionPanel.getBoundingClientRect();
+
+    transitionCard.innerHTML = `
+        <div class="preview-question-badge">${gameplayTextMode()}</div>
+        <div class="preview-question-text">${currentQ.q || currentQ.text || ''}</div>
+    `;
+
+    overlay.style.display = 'block';
+    Object.assign(transitionCard.style, {
+        left: `${fromRect.left}px`,
+        top: `${fromRect.top}px`,
+        width: `${fromRect.width}px`,
+        height: `${fromRect.height}px`,
+        borderRadius: '28px',
+        transform: 'none',
+        transition: 'none'
+    });
+
+    requestAnimationFrame(() => {
+        transitionCard.style.transition =
+            'left 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), top 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), width 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), height 0.8s cubic-bezier(0.2, 0.9, 0.2, 1), border-radius 0.8s ease, transform 0.8s ease';
+        transitionCard.style.left = `${toRect.left}px`;
+        transitionCard.style.top = `${toRect.top}px`;
+        transitionCard.style.width = `${toRect.width}px`;
+        transitionCard.style.height = `${toRect.height}px`;
+        transitionCard.style.borderRadius = '20px';
+    });
+
+    transitionAnimTimeout = setTimeout(() => {
+        overlay.style.display = 'none';
+        setGameViewState('game-live');
+        buildAnswerButtons(false);
+        startQuestionTimer();
+    }, 850);
+}
+
+function startQuestionTimer() {
+    timeOfQuestionStart = performance.now();
+    timerAnimFrame = requestAnimationFrame(updateTimerAnimation);
+}
+
+function updateTimerAnimation(timestamp) {
+    const elapsed = (timestamp - timeOfQuestionStart) / 1000;
+    const remaining = gameConfig.tempo - elapsed;
+
+    const fill = document.getElementById('timer-bar');
+    const timerTxt = document.getElementById('timer-text-seconds');
+    if (!fill || !timerTxt) return;
+
+    if (remaining > 0) {
+        const percent = (remaining / gameConfig.tempo) * 100;
+        fill.style.width = percent + '%';
+        timerTxt.innerText = `${Math.ceil(remaining)}s restantes`;
+
+        if (percent < 25) fill.style.backgroundColor = "#ef4444";
+        else if (percent < 50) fill.style.backgroundColor = "#fbbf24";
+        else fill.style.backgroundColor = "#25d366";
+
+        timerAnimFrame = requestAnimationFrame(updateTimerAnimation);
+    } else {
+        fill.style.width = '0%';
+        timerTxt.innerText = "Tempo esgotado!";
+        submitChoice(null, false);
+    }
+}
+
+function animateScoreProgress(elementId, startVal, addVal) {
+    const target = document.getElementById(elementId);
+    if (!target) return;
+
+    const duration = 1200;
+    const start = performance.now();
+    function step(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const current = Math.floor(startVal + addVal * progress);
+        target.innerText = String(current);
+        if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+}
+
+function submitChoice(clickedBtn, isCorrect) {
+    if (timerAnimFrame) cancelAnimationFrame(timerAnimFrame);
+    timerAnimFrame = null;
+
+    const currentQ = getCurrentQuestionData();
+    const options = document.querySelectorAll('.btn-option');
+    options.forEach(btn => {
+        btn.disabled = true;
+        const matchesCorrect = currentQ && btn.innerText.includes(currentQ.correct);
+        if (matchesCorrect) btn.classList.add('correct-choice');
+        else btn.classList.add('wrong-choice');
+    });
+
+    if (isCorrect && currentQ) {
+        const elapsed = (performance.now() - timeOfQuestionStart) / 1000;
+        const timeLeft = Math.max(0, gameConfig.tempo - elapsed);
+        const scoreObtained = Math.floor((timeLeft / gameConfig.tempo) * 1000);
+
+        if (gameMode === "equipes") {
+            if (teamScores[currentTeamTurnIndex]) {
+                teamScores[currentTeamTurnIndex].score += scoreObtained;
+            }
+        } else {
+            singlePlayerScore += scoreObtained;
+        }
+    }
+
+    questionRevealTimeout = setTimeout(proceedToNextQuestion, 1700);
+}
+
+function proceedToNextQuestion() {
+    if (gameMode === "equipes") {
+        currentTeamTurnIndex = (currentTeamTurnIndex + 1) % teamScores.length;
+    }
+
+    currentQuestionIndex += 1;
+    if (currentQuestionIndex < activeQuestionsList.length) {
+        showQuestionPreview();
+    } else {
+        displayFinalPodium();
+    }
+}
+
+function displayFinalPodium() {
+    clearAllTimers();
+    showScreen('screen-score', true);
+
+    const podiumArea = document.getElementById('podium-area');
+    const singleArea = document.getElementById('single-score-area');
+    podiumArea.innerHTML = '';
+    podiumArea.style.display = 'none';
+    singleArea.style.display = 'none';
+
+    if (gameMode === "equipes") {
+        podiumArea.style.display = 'flex';
+        const ranking = [...teamScores].sort((a, b) => b.score - a.score);
+
+        let html = '';
+        if (ranking[0]) html += `<div class="podium-column podium-1st" id="column-rank-1"><div class="team-name">${ranking[0].name}</div><div class="rank-label">1</div><div class="points-box" id="pts-rank-1">0</div></div>`;
+        if (ranking[1]) html += `<div class="podium-column podium-2nd" id="column-rank-2"><div class="team-name">${ranking[1].name}</div><div class="rank-label">2</div><div class="points-box" id="pts-rank-2">0</div></div>`;
+        if (ranking[2]) html += `<div class="podium-column podium-3rd" id="column-rank-3"><div class="team-name">${ranking[2].name}</div><div class="rank-label">3</div><div class="points-box" id="pts-rank-3">0</div></div>`;
+        podiumArea.innerHTML = html;
+
+        postGameTimeouts.push(setTimeout(() => {
+            const col3 = document.getElementById('column-rank-3');
+            if (col3 && ranking[2]) {
+                col3.classList.add('revealed');
+                animateScoreProgress('pts-rank-3', 0, ranking[2].score);
+            }
+        }, 1000));
+
+        postGameTimeouts.push(setTimeout(() => {
+            const col2 = document.getElementById('column-rank-2');
+            if (col2 && ranking[1]) {
+                col2.classList.add('revealed');
+                animateScoreProgress('pts-rank-2', 0, ranking[1].score);
+            }
+        }, 2200));
+
+        postGameTimeouts.push(setTimeout(() => {
+            const col1 = document.getElementById('column-rank-1');
+            if (col1 && ranking[0]) {
+                col1.classList.add('revealed');
+                animateScoreProgress('pts-rank-1', 0, ranking[0].score);
+                triggerVictoryFireworks();
+            }
+        }, 3600));
+    } else {
+        singleArea.style.display = 'block';
+        document.getElementById('single-score-val').innerText = '0';
+
+        postGameTimeouts.push(setTimeout(() => {
+            singleArea.classList.add('revealed');
+            animateScoreProgress('single-score-val', 0, singlePlayerScore);
+            triggerVictoryFireworks();
+        }, 1000));
+    }
+
+    fireworksTimeout = setTimeout(() => {
+        extinguishVictoryFireworks();
+        showScreen('screen-home');
+    }, 11000);
+}
+
+function triggerVictoryFireworks() {
+    const canvasEl = document.getElementById('fireworks-canvas');
+    const screen = document.getElementById('screen-score');
+    if (!canvasEl || !screen) return;
+
+    const ctx = canvasEl.getContext('2d');
+    let particles = [];
+    let rafId = null;
+
+    const resize = () => {
+        canvasEl.width = screen.offsetWidth;
+        canvasEl.height = screen.offsetHeight;
+    };
+    resize();
+    window.addEventListener('resize', resize, { once: true });
+
+    const spawnExplosion = (x, y) => {
+        const colors = ['#f59e0b', '#ef4444', '#3b82f6', '#10b981', '#a855f7', '#ffffff'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 30; i++) {
+            particles.push({
+                x, y,
+                vx: (Math.random() - 0.5) * 10,
+                vy: (Math.random() - 0.5) * 10,
+                alpha: 1,
+                color
+            });
+        }
+    };
+
+    const loop = () => {
+        ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+        if (Math.random() < 0.08) {
+            spawnExplosion(Math.random() * canvasEl.width, Math.random() * canvasEl.height * 0.45);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+            const p = particles[i];
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.12;
+            p.alpha -= 0.015;
+
+            ctx.globalAlpha = Math.max(0, p.alpha);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+            ctx.fill();
+
+            if (p.alpha <= 0) particles.splice(i, 1);
+        }
+
+        ctx.globalAlpha = 1;
+        rafId = requestAnimationFrame(loop);
+        canvasEl.dataset.raf = String(rafId);
+    };
+
+    window.__fireworksLoop = { rafId };
+    for (let i = 0; i < 30; i++) {
+        spawnExplosion(Math.random() * canvasEl.width, Math.random() * canvasEl.height * 0.35);
+    }
+    rafId = requestAnimationFrame(loop);
+    canvasEl.dataset.raf = String(rafId);
+}
+
+function extinguishVictoryFireworks() {
+    const canvasEl = document.getElementById('fireworks-canvas');
+    const ctx = canvasEl ? canvasEl.getContext('2d') : null;
+    const rafId = canvasEl ? Number(canvasEl.dataset.raf || 0) : 0;
+    if (rafId) cancelAnimationFrame(rafId);
+    if (ctx && canvasEl) ctx.clearRect(0, 0, canvasEl.width, canvasEl.height);
+}
+
+function endGameNow() {
+    displayFinalPodium();
+}
+
+function runCountdownAnimation() {
+    resetGameState();
+
+    if (gameMode === "equipes") {
+        teamCount = validateClampValue(document.getElementById('cfg-num-filas'), 2, 10);
+    } else {
+        teamCount = 2;
+    }
+
+    const minQuestions = syncQuestionConstraints();
+    gameConfig.perguntas = validateClampValue(document.getElementById('cfg-perguntas'), minQuestions, 15);
+    gameConfig.alternativas = validateClampValue(document.getElementById('cfg-alternativas'), 2, 4);
+    gameConfig.poemas = validateClampValue(document.getElementById('cfg-poemas'), 1, 4);
+    gameConfig.tempo = validateClampValue(document.getElementById('cfg-tempo'), 10, 60);
+
+    if (gameMode === "equipes") {
+        teamScores = [];
+        for (let i = 1; i <= teamCount; i++) {
+            teamScores.push({ name: `Equipe ${i}`, score: 0 });
+        }
+        currentTeamTurnIndex = 0;
+    } else {
+        singlePlayerScore = 0;
+    }
+
+    prepareQuizData();
+    showScreen('screen-countdown');
+
+    const countdownBox = document.getElementById('countdown-box');
+    const countdownText = document.getElementById('countdown-text');
+    let step = 3;
+
+    countdownText.innerText = '3';
+    countdownText.style.fontSize = '12rem';
+    countdownText.style.color = '#000';
+
+    countdownInterval = setInterval(() => {
+        step -= 1;
+        if (step > 0) {
+            countdownText.innerText = String(step);
+            countdownText.style.fontSize = '12rem';
+        } else if (step === 0) {
+            countdownText.innerText = 'Começando';
+            countdownText.style.fontSize = '3.5rem';
+            if (countdownBox) countdownBox.style.background = "var(--primary)";
+            countdownText.style.color = '#fff';
+        } else {
+            clearInterval(countdownInterval);
+            countdownInterval = null;
+            showQuestionPreview();
+        }
+    }, 1000);
+}
+
+function startGameplayLoop() {
+    showQuestionPreview();
+}
+
+function toggleFullScreenMaybe() {}
+
+</script>
+</body>
+</html>
